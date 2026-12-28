@@ -12,7 +12,8 @@ export function Art({ wide, tall, alt, wideSizes, tallSizes, first, className, s
   const t = tall && getImageProps({ ...common, src: tall, sizes: tallSizes }).props;
   return (
     <picture className={className} style={style}>
-      {t && <source media={TALL} srcSet={t.srcSet} sizes={t.sizes} />}
+      {/* A static export has no image optimizer and so no srcSet: fall back to the plain file, or the browser skips this source and stretches the wide image. */}
+      {t && <source media={TALL} srcSet={t.srcSet ?? t.src} sizes={t.srcSet ? t.sizes : undefined} width={tall.width} height={tall.height} />}
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       <img {...w} fetchPriority={first ? "high" : "low"} />
     </picture>

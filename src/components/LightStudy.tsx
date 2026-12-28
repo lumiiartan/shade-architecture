@@ -52,7 +52,7 @@ export function LightStudy() {
   return (
     <div>
       <div
-        className="relative aspect-[4/3] w-full sm:aspect-[2/1] lg:aspect-[2.5/1]"
+        className="relative aspect-[16/10] w-full sm:aspect-[2/1] lg:aspect-[2.5/1]"
         onPointerMove={(e) => { if (e.pointerType === "mouse") model.current?.turn((e.clientX / innerWidth - 0.5) * 2); }}
       >
         <canvas ref={canvas} aria-hidden className={`absolute inset-0 size-full transition-opacity duration-1000 ${state === "on" ? "" : "opacity-0"}`} />

@@ -48,6 +48,22 @@ export default function Home() {
   const C = I["anna-veseli-couture"];
   const M = I["mountain-villa"];
   const villa = get("mountain-villa");
+  const coutureCaption = (
+    <>
+      <Caption p={couture} more={false} />
+      <p className="mt-7"><Go href="/projects/anna-veseli-couture" className="inline-flex items-center gap-2"><span className="link"><T en="See the showroom" sq="Shiko sallonin" /></span><span className="arrow" aria-hidden>→</span></Go></p>
+      <p className="label mt-5 text-mute">Photography <a href="https://www.instagram.com/redi.3r/" className="link quiet normal-case tracking-normal">@redi.3r</a></p>
+    </>
+  );
+  const couturePhotos = [
+    [C.podium, "Gowns on a round plinth beneath a ring of light", "h-[72svh]"],
+    [C.glow, "The glowing curve of a mirror against dark timber", "h-[52svh] self-end"],
+    [C.reception, "Sculpted plaster reception desk with a visitor passing", "h-[60svh] self-start"],
+    [C.dress, "A single gown centred under a round light", "h-[76svh]"],
+    [C.desk, "Plaster relief desk and round sculpted panel", "h-[50svh] self-end"],
+    [C.lace, "Lace gown beside the street window", "h-[66svh]"],
+    [C.arch, "Backlit arched mirror at the end of the showroom", "h-[56svh] self-start"],
+  ] as const;
   const all = (
     <Go href="/projects" className="inline-flex items-center gap-2">
       <span className="link quiet"><T en={`All ${projects.length} projects`} sq={`Të ${projects.length} projektet`} /></span><span className="arrow" aria-hidden>→</span>
@@ -106,26 +122,18 @@ export default function Home() {
       </section>
 
       <section className="mt-[var(--space)]" aria-label={couture.name}>
+        {/* On phones the caption sits above the gallery, so the photographs start at the edge and the row reads as swipeable. */}
+        <div className="wrap mb-[clamp(24px,6vw,40px)] md:hidden">{coutureCaption}</div>
         <Strip label="Photographs of Anna Veseli Couture">
-          <div className="w-[82vw] shrink-0 md:w-[34vw] md:pr-[4vw]">
-            <Caption p={couture} more={false} />
-            <p className="mt-7"><Go href="/projects/anna-veseli-couture" className="inline-flex items-center gap-2"><span className="link"><T en="See the showroom" sq="Shiko sallonin" /></span><span className="arrow" aria-hidden>→</span></Go></p>
-            <p className="label mt-5 text-mute">Photography <a href="https://www.instagram.com/redi.3r/" className="link quiet normal-case tracking-normal">@redi.3r</a></p>
-          </div>
-          {(
-            [
-              [C.podium, "Gowns on a round plinth beneath a ring of light", "h-[72svh]"],
-              [C.glow, "The glowing curve of a mirror against dark timber", "h-[52svh] self-end"],
-              [C.reception, "Sculpted plaster reception desk with a visitor passing", "h-[60svh] self-start"],
-              [C.dress, "A single gown centred under a round light", "h-[76svh]"],
-              [C.desk, "Plaster relief desk and round sculpted panel", "h-[50svh] self-end"],
-              [C.lace, "Lace gown beside the street window", "h-[66svh]"],
-              [C.arch, "Backlit arched mirror at the end of the showroom", "h-[56svh] self-start"],
-            ] as const
-          ).map(([img, alt, cls]) => (
-            <Shot key={alt} reveal={false} shot={{ image: img, alt }} sizes="(min-width:900px) 70vh, 84vw" className={`shrink-0 max-md:!h-[56svh] max-md:!self-center ${cls}`} />
+          <div className="hidden w-[34vw] shrink-0 pr-[4vw] md:block">{coutureCaption}</div>
+          {couturePhotos.map(([img, alt, cls]) => (
+            <Shot key={alt} reveal={false} shot={{ image: img, alt }} sizes="(min-width:900px) 70vh, 84vw" className={`shrink-0 max-md:!h-[min(62svh,118vw)] max-md:!self-center ${cls}`} />
           ))}
         </Strip>
+        <p className="wrap label mt-4 flex items-center justify-between text-mute md:hidden" aria-hidden>
+          <span><T en="Swipe" sq="Rrëshqitni" /> <span className="arrow">→</span></span>
+          <span className="num"><T en={`${couturePhotos.length} photographs`} sq={`${couturePhotos.length} fotografi`} /></span>
+        </p>
       </section>
 
       {site?.type === "compare" && (

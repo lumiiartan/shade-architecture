@@ -26,10 +26,10 @@ export function ProjectGrid({ items, categories }: { items: Item[]; categories: 
   const small = shown.filter((i) => i.small);
   return (
     <>
-      <div className="mb-[var(--space-s)] flex flex-wrap items-center justify-between gap-x-8 border-y border-line">
-        <div className="flex flex-wrap gap-x-[clamp(20px,2.4vw,40px)]" role="group" aria-label={lang === "sq" ? "Filtro projektet" : "Filter projects"}>
+      <div className="mb-[var(--space-s)] flex items-center justify-between gap-x-8 border-y border-line">
+        <div className="-mx-[var(--gut)] flex min-w-0 gap-x-[clamp(18px,2.4vw,40px)] overflow-x-auto px-[var(--gut)] whitespace-nowrap [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={lang === "sq" ? "Filtro projektet" : "Filter projects"}>
           {["All", ...categories].map((c) => (
-            <button key={c} type="button" aria-pressed={c === cat} onClick={() => setCat(c)} className={`min-h-12 cursor-pointer text-[0.9375rem] transition-colors ${c === cat ? "" : "text-mute hover:text-ink"}`}>
+            <button key={c} type="button" aria-pressed={c === cat} onClick={() => setCat(c)} className={`min-h-12 shrink-0 cursor-pointer text-[0.9375rem] transition-colors ${c === cat ? "" : "text-mute hover:text-ink"}`}>
               <span className={`link ${c === cat ? "" : "quiet"}`}>{lang === "sq" ? (catSq[c] ?? c) : c}</span>
               <sup className="num ml-1 text-[0.65em] text-mute">{c === "All" ? items.length : items.filter((i) => i.category === c).length}</sup>
             </button>
