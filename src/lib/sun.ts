@@ -32,5 +32,7 @@ export function daylight(date: Date) {
 }
 
 export const clock = (d: Date) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: PRISHTINE.tz }).format(d);
-export const calendar = (d: Date) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: PRISHTINE.tz }).format(d);
+export const calendar = (d: Date, lang: "en" | "sq" = "en") => new Intl.DateTimeFormat(lang === "sq" ? "sq" : "en-GB", { day: "numeric", month: "long", timeZone: PRISHTINE.tz }).format(d);
 export const compass = (az: number) => ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][Math.round(az / 45) % 8];
+/** The same eight directions in Albanian, in the ablative that follows "nga" ("from the south" = "nga jugu"). */
+export const compassSq = (az: number) => ["veriu", "verilindja", "lindja", "juglindja", "jugu", "jugperëndimi", "perëndimi", "veriperëndimi"][Math.round(az / 45) % 8];

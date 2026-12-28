@@ -10,7 +10,7 @@ import { Go } from "./Go";
 import { Wordmark } from "./Solids";
 
 type Pair = { day: StaticImageData; dusk: StaticImageData };
-type Feature = { href: string; name: string; place: string; area?: string; year: number };
+type Feature = { href: string; name: string; place: string; area?: string; year: number; sq: { name: string; place: string } };
 
 const smooth = (a: number, b: number, v: number) => {
   const x = Math.min(1, Math.max(0, (v - a) / (b - a)));
@@ -86,7 +86,7 @@ export function Hero({ wide, tall, feature }: { wide: Pair; tall: Pair; feature:
     <section ref={root} className="hero" data-over aria-labelledby="hero-title">
       <div className="hero-pin">
         <div ref={stage} className="plane" style={{ "--r": r, "--rt": rt } as CSSProperties}>
-          <Art wide={wide.day} tall={tall.day} {...sizes} first alt="House 06 in Prizren, a white and stone house stepping up a wooded hillside" />
+          <Art wide={wide.day} tall={tall.day} {...sizes} first alt={sq ? "Shtëpia 06 në Prizren, një shtëpi e bardhë me gur që ngjitet shkallë-shkallë në një kodër me pyll" : "House 06 in Prizren, a white and stone house stepping up a wooded hillside"} />
           <Art wide={wide.dusk} tall={tall.dusk} {...sizes} alt="" className="hero-dusk" />
           <canvas ref={canvas} aria-hidden />
         </div>
@@ -99,21 +99,21 @@ export function Hero({ wide, tall, feature }: { wide: Pair; tall: Pair; feature:
           </h1>
 
           <div className="hero-bar flex items-end justify-between gap-x-6 gap-y-4 md:grid md:grid-cols-12 md:gap-x-[var(--gap)]">
-            <p className="label hidden text-white/72 lg:col-span-3 lg:block">{sq ? "Projekt i veçuar" : "Featured project"}</p>
+            <p className="label hidden text-white/72 lg:col-span-3 lg:block">{sq ? "Projekti në fokus" : "Featured project"}</p>
             <p className="min-w-0 md:col-span-6 lg:col-span-3">
-              <span className="block text-[0.9375rem]">{feature.name}</span>
-              <span className="label num block text-white/72">{[feature.place, feature.area, feature.year].filter(Boolean).join(" · ")}</span>
+              <span className="block text-[0.9375rem]">{sq ? feature.sq.name : feature.name}</span>
+              <span className="label num block text-white/72">{[sq ? feature.sq.place : feature.place, feature.area, feature.year].filter(Boolean).join(" · ")}</span>
             </p>
             <div className="hero-cue hidden md:col-span-3 md:block" aria-hidden>
               <span className="label flex justify-between text-white/72"><span>{sq ? "Ditë" : "Day"}</span><span>{sq ? "Muzg" : "Dusk"}</span></span>
               <span className="hero-track mt-2.5 block"><i /></span>
               <span className="label mt-2.5 block text-white/72" suppressHydrationWarning>
-                {sq ? (dusk ? "Lëvizni poshtë për ditën" : "Lëvizni poshtë për muzgun") : dusk ? "Scroll for daylight" : "Scroll for dusk"}
+                {sq ? (dusk ? "Lëvizni poshtë për dritën e ditës" : "Lëvizni poshtë për muzgun") : dusk ? "Scroll for daylight" : "Scroll for dusk"}
               </span>
             </div>
             <p className="shrink-0 text-right md:col-span-3">
               <Go href={feature.href} className="-mb-2.5 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] whitespace-nowrap">
-                <span className="link quiet">{sq ? "Shiko projektin" : "See the project"}</span><span className="arrow" aria-hidden>→</span>
+                <span className="link quiet">{sq ? "Shikoni projektin" : "See the project"}</span><span className="arrow" aria-hidden>→</span>
               </Go>
             </p>
           </div>

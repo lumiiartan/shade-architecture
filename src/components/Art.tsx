@@ -1,13 +1,16 @@
+"use client";
 import { getImageProps, type StaticImageData } from "next/image";
 import type { CSSProperties } from "react";
+import { useLang } from "@/lib/lang";
 
 export const TALL = "(max-aspect-ratio: 4/5)";
 
-type Props = { wide: StaticImageData; tall?: StaticImageData; alt: string; wideSizes: string; tallSizes?: string; first?: boolean; className?: string; style?: CSSProperties };
+type Props = { wide: StaticImageData; tall?: StaticImageData; alt: string; altSq?: string; wideSizes: string; tallSizes?: string; first?: boolean; className?: string; style?: CSSProperties };
 
 /** An opening image with a separate portrait version for upright screens. */
-export function Art({ wide, tall, alt, wideSizes, tallSizes, first, className, style }: Props) {
-  const common = { alt, quality: 80, loading: "eager" as const };
+export function Art({ wide, tall, alt, altSq, wideSizes, tallSizes, first, className, style }: Props) {
+  const sq = useLang() === "sq";
+  const common = { alt: sq && altSq !== undefined ? altSq : alt, quality: 80, loading: "eager" as const };
   const { style: _w, ...w } = getImageProps({ ...common, src: wide, sizes: wideSizes }).props;
   const t = tall && getImageProps({ ...common, src: tall, sizes: tallSizes }).props;
   return (

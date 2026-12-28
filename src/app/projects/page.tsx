@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Projects() {
   return (
     <div className="wrap pt-[var(--top)]">
-      <h1 className="t1 step mb-[var(--space-s)]"><span><T en={`${projects.length} projects,`} sq={`${projects.length} projekte,`} /></span><span><T en="2021 to 2026" sq="2021 deri 2026" /></span></h1>
+      <h1 className="t1 step mb-[var(--space-s)]"><span><T en={`${projects.length} projects,`} sq={`${projects.length} projekte,`} /></span><span><T en="2021 to 2026" sq="nga 2021 deri në 2026" /></span></h1>
       <h2 className="sr-only"><T en="Archive" sq="Arkivi" /></h2>
       <ProjectGrid
         categories={["Houses", "Interiors", "Public & housing"]}

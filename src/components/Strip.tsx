@@ -1,9 +1,11 @@
 "use client";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import { useLang } from "@/lib/lang";
 import { useProgress } from "@/lib/useProgress";
 
 /** Vertical scroll walks sideways through the images. On touch it is an ordinary swipeable row. */
-export function Strip({ children, label }: { children: ReactNode; label: string }) {
+export function Strip({ children, label, labelSq }: { children: ReactNode; label: string; labelSq?: string }) {
+  const sq = useLang() === "sq";
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const span = useRef(0);
@@ -25,7 +27,7 @@ export function Strip({ children, label }: { children: ReactNode; label: string 
 
   return (
     <div ref={root} className="strip relative">
-      <div className="strip-pin sticky top-0 flex h-svh items-center overflow-hidden" tabIndex={0} role="region" aria-label={label}>
+      <div className="strip-pin sticky top-0 flex h-svh items-center overflow-hidden" tabIndex={0} role="region" aria-label={sq && labelSq ? labelSq : label}>
         <div ref={track} className="strip-track">{children}</div>
       </div>
     </div>

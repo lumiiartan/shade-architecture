@@ -170,9 +170,9 @@ export function Brief() {
                   : `Please add ${missing.map((m) => (m === "place" ? "the location" : "your name")).join(" and ")} so the studio can reply properly.`)}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
-              <button type="submit" className="btn">{sq ? "Dërgo në WhatsApp" : "Send on WhatsApp"}</button>
+              <button type="submit" className="btn">{sq ? "Dërgoni në WhatsApp" : "Send on WhatsApp"}</button>
               <button type="button" className="btn ghost" onClick={async () => { if (!check()) return; try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2400); } catch {} }}>
-                {copied ? (sq ? "U kopjua" : "Copied") : (sq ? "Kopjo përmbledhjen" : "Copy the brief")}
+                {copied ? (sq ? "U kopjua" : "Copied") : (sq ? "Kopjoni përmbledhjen" : "Copy the brief")}
               </button>
             </div>
             <p className="small mt-4 text-mute">

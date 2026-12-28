@@ -11,9 +11,9 @@ import { Solid } from "./Solids";
 const links = [
   { href: "/projects", label: "Projects", sq: "Projektet" },
   { href: "/services", label: "Services", sq: "Shërbimet" },
-  { href: "/studio", label: "Studio", sq: "Studio" },
+  { href: "/studio", label: "Studio", sq: "Studioja" },
 ];
-const all = [{ href: "/", label: "Home", sq: "Ballina" }, ...links, { href: "/contact", label: "Contact", sq: "Kontakt" }];
+const all = [{ href: "/", label: "Home", sq: "Ballina" }, ...links, { href: "/contact", label: "Contact", sq: "Kontakti" }];
 
 export function Lockup({ tone = "auto" }: { tone?: "auto" | "light" }) {
   return (
@@ -58,7 +58,7 @@ export function Nav({ count }: { count: number }) {
 
   const over = state === "over";
   const here = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
-  const cta = sq ? "Fillo një projekt" : "Start a project";
+  const cta = sq ? "Filloni një projekt" : "Start a project";
 
   return (
     <>

@@ -1,11 +1,13 @@
 import type { Block, Shot as ShotType } from "@/content/projects";
+import { tr } from "@/content/sq";
 import { Compare } from "./Compare";
+import { L } from "./L";
 import { Shot } from "./Shot";
 import { TurnShot } from "./TurnShot";
 
 function S({ shot, sizes, className }: { shot: ShotType; sizes: string; className?: string }) {
   const el = <Shot shot={shot} sizes={sizes} />;
-  return <div className={className}>{"pair" in shot ? <TurnShot label={shot.alt}>{el}</TurnShot> : el}</div>;
+  return <div className={className}>{"pair" in shot ? <TurnShot label={shot.alt} labelSq={tr(shot.alt)}>{el}</TurnShot> : el}</div>;
 }
 const width = (s: ShotType) => ("pair" in s ? s.pair.day.width : s.image.width);
 
@@ -51,18 +53,18 @@ export function Blocks({ blocks, small }: { blocks: Block[]; small?: boolean }) 
           case "note":
             return (
               <div key={i} className="wrap grid12 gap-y-4" data-rise>
-                <h2 className="t2 col-span-12 md:col-span-6 md:col-start-2">{b.title}</h2>
-                <p className="t3 col-span-12 md:col-span-4 md:col-start-8">{b.body}</p>
+                <h2 className="t2 col-span-12 md:col-span-6 md:col-start-2"><L>{b.title}</L></h2>
+                <p className="t3 col-span-12 md:col-span-4 md:col-start-8"><L>{b.body}</L></p>
               </div>
             );
           case "compare":
             return (
               <div key={i} className="wrap">
                 <div className="grid12 mb-[clamp(24px,2.6vw,40px)] items-end gap-y-4">
-                  <h2 className="t1 col-span-12 md:col-span-7">{b.title}</h2>
-                  <p className="col-span-12 md:col-span-4 md:col-start-9">{b.body}</p>
+                  <h2 className="t1 col-span-12 md:col-span-7"><L>{b.title}</L></h2>
+                  <p className="col-span-12 md:col-span-4 md:col-start-9"><L>{b.body}</L></p>
                 </div>
-                <Compare before={b.before} after={b.after} beforeLabel={b.beforeLabel} afterLabel={b.afterLabel} alt="House 06" sizes="96vw" />
+                <Compare before={b.before} after={b.after} beforeLabel={b.beforeLabel} afterLabel={b.afterLabel} labelsSq={[tr(b.beforeLabel), tr(b.afterLabel)]} alt="House 06" altSq={tr("House 06")} sizes="96vw" />
               </div>
             );
         }

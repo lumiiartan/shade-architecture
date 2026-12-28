@@ -1,13 +1,15 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/lib/lang";
 import { Go } from "./Go";
 
-type Item = { slug: string; name: string; line: string; image: StaticImageData; alt: string; shape: string };
+type Item = { slug: string; name: string; line: string; image: StaticImageData; alt: string; shape: string; sq: { name: string; line: string; alt: string } };
 
 /** Four services, four solids from the logo. The frame changes shape as you move through the list. */
 export function ServiceMorph({ items }: { items: Item[] }) {
   const [on, setOn] = useState(0);
+  const sq = useLang() === "sq";
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export function ServiceMorph({ items }: { items: Item[] }) {
         <div className="morph relative mx-auto aspect-square w-[62vw] max-w-[420px] lg:w-full lg:max-w-[620px]" style={{ clipPath: items[on].shape }}>
           {items.map((s, i) => (
             <div key={s.slug} data-on={i === on} aria-hidden={i !== on}>
-              <Image src={s.image} alt={i === on ? s.alt : ""} fill sizes="(min-width: 1024px) 40vw, 62vw" quality={72} className="object-cover" />
+              <Image src={s.image} alt={i === on ? (sq ? s.sq.alt : s.alt) : ""} fill sizes="(min-width: 1024px) 40vw, 62vw" quality={72} className="object-cover" />
             </div>
           ))}
         </div>
@@ -34,10 +36,10 @@ export function ServiceMorph({ items }: { items: Item[] }) {
           <li key={s.slug} data-i={i} data-on={i === on} onMouseEnter={() => setOn(i)} className="border-t border-line last:border-b">
             <Go href={`/services/${s.slug}`} onFocus={() => setOn(i)} className="flex items-baseline gap-[clamp(16px,2.2vw,40px)] pt-6 pb-5 lg:pt-7 lg:pb-6">
               <span className={`label num w-6 shrink-0 transition-colors duration-500 ${i === on ? "" : "text-mute"}`}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={`t2 block transition-[translate,color] duration-700 ease-[var(--out)] ${i === on ? "translate-x-[0.2em]" : "text-mute"}`}>{s.name}</span>
+              <span className={`t2 block transition-[translate,color] duration-700 ease-[var(--out)] ${i === on ? "translate-x-[0.2em]" : "text-mute"}`}>{sq ? s.sq.name : s.name}</span>
             </Go>
             <div className="fold">
-              <div><p className="t3 max-w-[28ch] pb-7 pl-[calc(1.5rem+clamp(16px,2.2vw,40px))]">{s.line}</p></div>
+              <div><p className="t3 max-w-[28ch] pb-7 pl-[calc(1.5rem+clamp(16px,2.2vw,40px))]">{sq ? s.sq.line : s.line}</p></div>
             </div>
           </li>
         ))}

@@ -93,4 +93,12 @@ export const serviceSq: Record<string, string> = {
   supervision: "Mbikëqyrje",
 };
 
+/** The same names in the accusative, for "Më shumë për …" and "Pyesni për …". */
+export const serviceSqAcc: Record<string, string> = {
+  "architectural-design": "projektimin arkitektonik",
+  "interior-design": "dizajnin e enterierit",
+  visualization: "vizualizimin",
+  supervision: "mbikëqyrjen",
+};
+
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);

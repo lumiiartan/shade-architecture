@@ -6,7 +6,7 @@ const catSq: Record<string, string> = {
   All: "Të gjitha",
   Houses: "Shtëpi",
   Interiors: "Enterierë",
-  "Public & housing": "Publike & banim",
+  "Public & housing": "Publike dhe banimi",
 };
 
 type Item = { key: string; category: string; small: boolean; node: ReactNode };

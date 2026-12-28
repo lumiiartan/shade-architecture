@@ -8,7 +8,7 @@ import { Art, TALL } from "./Art";
 
 /** Full-screen project opening for a day and dusk pair, with a slider that moves the hour. */
 type Pair = { day: StaticImageData; dusk: StaticImageData };
-export function LightHero({ wide, tall, alt, children }: { wide: Pair; tall?: Pair; alt: string; children: ReactNode }) {
+export function LightHero({ wide, tall, alt, altSq, children }: { wide: Pair; tall?: Pair; alt: string; altSq?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -71,7 +71,7 @@ export function LightHero({ wide, tall, alt, children }: { wide: Pair; tall?: Pa
     <div ref={root} data-over className="relative h-svh min-h-[560px] overflow-hidden bg-[#0d1216] text-white">
       <div className="shot !absolute inset-0" data-vt style={{ viewTransitionName: "project" }}>
         <div ref={plane} className="plane" style={{ "--r": r, "--rt": rt } as CSSProperties}>
-          <Art wide={wide.day} tall={tall?.day} {...sizes} alt={alt} first />
+          <Art wide={wide.day} tall={tall?.day} {...sizes} alt={alt} altSq={altSq} first />
           <Art wide={wide.dusk} tall={tall?.dusk} {...sizes} alt="" style={{ opacity: "var(--t, 0)" }} />
           <canvas ref={canvas} aria-hidden />
         </div>

@@ -1,4 +1,5 @@
 import type { Project } from "@/content/projects";
+import { L } from "./L";
 import { T } from "./T";
 
 const rows: [keyof Project, string, string][] = [
@@ -16,13 +17,13 @@ export function Spec({ p, className = "" }: { p: Project; className?: string }) 
       {items.map(([k, en, sq]) => (
         <div key={k}>
           <dt className="label text-mute"><T en={en} sq={sq} /></dt>
-          <dd className="num">{k === "area" ? String(p.area).split(" (")[0] : String(p[k])}</dd>
+          <dd className="num"><L>{k === "area" ? String(p.area).split(" (")[0] : String(p[k])}</L></dd>
         </div>
       ))}
       {p.status && (
         <div className="col-span-2">
           <dt className="label text-mute"><T en="Status" sq="Statusi" /></dt>
-          <dd>{p.status}</dd>
+          <dd><L>{p.status}</L></dd>
         </div>
       )}
     </dl>

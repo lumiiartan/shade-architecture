@@ -1,6 +1,7 @@
-import Image from "next/image";
+import { tr } from "@/content/sq";
 import { images as I } from "@/content/images";
 import { silhouette, type Letter } from "@/lib/solids";
+import { Img } from "./Img";
 
 const map = {
   "architectural-design": { image: I["house-11"].canopy, alt: "Entrance canopy of House 11", letter: "H", ratio: "349 / 316" },
@@ -14,7 +15,7 @@ export function ServiceImage({ slug, sizes, priority }: { slug: string; sizes: s
   const s = map[slug as keyof typeof map];
   return (
     <div className="relative" style={{ aspectRatio: s.ratio, clipPath: silhouette(s.letter as Letter) }}>
-      <Image src={s.image} alt={s.alt} fill sizes={sizes} quality={72} placeholder="blur" className="object-cover" {...(priority ? { preload: true } : {})} />
+      <Img src={s.image} alt={s.alt} altSq={tr(s.alt)} fill sizes={sizes} quality={72} placeholder="blur" className="object-cover" {...(priority ? { preload: true } : {})} />
     </div>
   );
 }

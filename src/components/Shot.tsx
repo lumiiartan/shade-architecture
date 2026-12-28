@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { tr } from "@/content/sq";
+import { Img } from "./Img";
 import type { CSSProperties } from "react";
 import type { Shot as ShotType } from "@/content/projects";
 
@@ -24,16 +25,16 @@ export function Shot({ shot, sizes, ratio, priority, reveal = true, className = 
     <div className={`shot ${isPair && !reveal ? "pair" : ""} ${className}`} style={{ aspectRatio: ratio ?? `${base.width} / ${base.height}`, ...style }} {...(reveal ? { "data-reveal": "" } : {})}>
       {isPair && reveal ? (
         <div className="pair follow" style={{ position: "absolute", inset: 0 }}>
-          <Image src={shot.pair.day} alt={shot.alt} {...common} {...load} />
-          <Image src={shot.pair.dusk} alt="" {...common} />
+          <Img src={shot.pair.day} alt={shot.alt} altSq={tr(shot.alt)} {...common} {...load} />
+          <Img src={shot.pair.dusk} alt="" {...common} />
         </div>
       ) : isPair ? (
         <>
-          <Image src={shot.pair.day} alt={shot.alt} {...common} {...load} />
-          <Image src={shot.pair.dusk} alt="" {...common} />
+          <Img src={shot.pair.day} alt={shot.alt} altSq={tr(shot.alt)} {...common} {...load} />
+          <Img src={shot.pair.dusk} alt="" {...common} />
         </>
       ) : (
-        <Image src={shot.image} alt={shot.alt} {...common} {...load} />
+        <Img src={shot.image} alt={shot.alt} altSq={tr(shot.alt)} {...common} {...load} />
       )}
     </div>
   );

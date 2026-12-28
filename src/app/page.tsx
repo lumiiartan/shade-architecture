@@ -6,6 +6,7 @@ import { Closing } from "@/components/Closing";
 import { Compare } from "@/components/Compare";
 import { Go } from "@/components/Go";
 import { Hero } from "@/components/Hero";
+import { L } from "@/components/L";
 import { IndexList } from "@/components/IndexList";
 import { LightStudy } from "@/components/LightStudy";
 import { SectionHead } from "@/components/SectionHead";
@@ -17,7 +18,8 @@ import { Strip } from "@/components/Strip";
 import { T } from "@/components/T";
 import { images as I } from "@/content/images";
 import { bySlug, coverImage, projects, type Project } from "@/content/projects";
-import { services, studio } from "@/content/studio";
+import { tr } from "@/content/sq";
+import { serviceSq, services, studio } from "@/content/studio";
 import { silhouette } from "@/lib/solids";
 
 const get = (slug: string) => bySlug(slug) as Project;
@@ -25,12 +27,12 @@ const get = (slug: string) => bySlug(slug) as Project;
 function Caption({ p, more = true, className = "" }: { p: Project; more?: boolean; className?: string }) {
   return (
     <div className={className}>
-      <h3 className="t2">{p.name}</h3>
-      <p className="t3 mt-3 max-w-[26ch]">{p.text.lead}</p>
+      <h3 className="t2"><L>{p.name}</L></h3>
+      <p className="t3 mt-3 max-w-[26ch]"><L>{p.text.lead}</L></p>
       <Spec p={p} className="mt-7" />
       {more && (
         <span className="small mt-6 inline-flex items-center gap-2">
-          <span className="link quiet"><T en="See the project" sq="Shiko projektin" /></span><span className="arrow" aria-hidden>→</span>
+          <span className="link quiet"><T en="See the project" sq="Shikoni projektin" /></span><span className="arrow" aria-hidden>→</span>
         </span>
       )}
     </div>
@@ -51,8 +53,8 @@ export default function Home() {
   const coutureCaption = (
     <>
       <Caption p={couture} more={false} />
-      <p className="mt-7"><Go href="/projects/anna-veseli-couture" className="inline-flex items-center gap-2"><span className="link"><T en="See the showroom" sq="Shiko sallonin" /></span><span className="arrow" aria-hidden>→</span></Go></p>
-      <p className="label mt-5 text-mute">Photography <a href="https://www.instagram.com/redi.3r/" className="link quiet normal-case tracking-normal">@redi.3r</a></p>
+      <p className="mt-7"><Go href="/projects/anna-veseli-couture" className="inline-flex items-center gap-2"><span className="link"><T en="See the showroom" sq="Shikoni sallonin" /></span><span className="arrow" aria-hidden>→</span></Go></p>
+      <p className="label mt-5 text-mute"><T en="Photography" sq="Fotografia" /> <a href="https://www.instagram.com/redi.3r/" className="link quiet normal-case tracking-normal">@redi.3r</a></p>
     </>
   );
   const couturePhotos = [
@@ -72,21 +74,25 @@ export default function Home() {
 
   return (
     <>
-      <Hero wide={{ day: wideDay, dusk: wideDusk }} tall={{ day: tallDay, dusk: tallDusk }} feature={{ href: "/projects/house-06", name: h06.name, place: h06.place, area: h06.area, year: h06.year }} />
+      <Hero wide={{ day: wideDay, dusk: wideDusk }} tall={{ day: tallDay, dusk: tallDusk }} feature={{ href: "/projects/house-06", name: h06.name, place: h06.place, area: h06.area, year: h06.year, sq: { name: tr(h06.name), place: tr(h06.place) } }} />
 
-      <section className="wrap pt-[var(--space-s)]" aria-label="Introduction">
-        <SectionHead en="The studio" sq="Studio"><span className="num text-mute">{studio.city}, {studio.founded}</span></SectionHead>
+      <section className="wrap pt-[var(--space-s)]" aria-labelledby="intro">
+        <SectionHead en="The studio" sq="Studioja" id="intro"><span className="num text-mute">{studio.city}, {studio.founded}</span></SectionHead>
         <div className="grid12 mt-[clamp(28px,3.4vw,56px)] gap-y-12">
           <Statement
             className="col-span-12 text-[clamp(2rem,4.9vw,5.6rem)] leading-[1.03] font-light tracking-[-0.05em] lg:col-span-11"
             text="Architecture is more than structures. It is the interplay of light, shadow and space that shapes human experience."
+            sq="Arkitektura është më shumë se ndërtime. Është ndërthurja e dritës, e hijes dhe e hapësirës, që i jep formë përvojës njerëzore."
           />
           <div className="col-span-7 sm:col-span-5 lg:col-span-4">
             <Shot shot={h11.blocks[0].type === "duo" ? h11.blocks[0].shots[0] : h11.cover} sizes="(min-width:1024px) 32vw, 58vw" ratio="4 / 5" />
           </div>
           <div className="col-span-12 self-end sm:col-span-7 lg:col-span-5 lg:col-start-7" data-rise>
             <p className="t3">
-              SHADE is an architecture studio in {studio.city}, led by {studio.founder}. It designs houses, interiors and public buildings, and shows them the way they will be lived in: by day and at dusk.
+              <T
+                en={`SHADE is an architecture studio in ${studio.city}, led by ${studio.founder}. It designs houses, interiors and public buildings, and shows them the way they will be lived in: by day and at dusk.`}
+                sq={`SHADE është studio arkitekture në Prishtinë, e udhëhequr nga ${studio.founder}. Projekton shtëpi, enterierë dhe ndërtesa publike, dhe i paraqet ashtu siç do të jetohen: ditën dhe në muzg.`}
+              />
             </p>
             <p className="mt-7">
               <Go href="/studio" className="inline-flex items-center gap-2"><span className="link"><T en="About the studio" sq="Rreth studios" /></span><span className="arrow" aria-hidden>→</span></Go>
@@ -96,7 +102,7 @@ export default function Home() {
       </section>
 
       <section className="mt-[var(--space)]" aria-labelledby="work">
-        <div className="wrap mb-[clamp(24px,2.6vw,40px)]"><SectionHead n="01" en="Selected work" sq="Punë të zgjedhura" id="work" heading>{all}</SectionHead></div>
+        <div className="wrap mb-[clamp(24px,2.6vw,40px)]"><SectionHead n="01" en="Selected work" sq="Projekte të përzgjedhura" id="work" heading>{all}</SectionHead></div>
 
         <Go href="/projects/ba-house" carry className="block">
           <Shot shot={ba.cover} sizes="100vw" className="max-sm:!aspect-[4/5]" position="38% 50%" />
@@ -124,7 +130,7 @@ export default function Home() {
       <section className="mt-[var(--space)]" aria-label={couture.name}>
         {/* On phones the caption sits above the gallery, so the photographs start at the edge and the row reads as swipeable. */}
         <div className="wrap mb-[clamp(24px,6vw,40px)] md:hidden">{coutureCaption}</div>
-        <Strip label="Photographs of Anna Veseli Couture">
+        <Strip label="Photographs of Anna Veseli Couture" labelSq="Fotografi nga Anna Veseli Couture">
           <div className="hidden w-[34vw] shrink-0 pr-[4vw] md:block">{coutureCaption}</div>
           {couturePhotos.map(([img, alt, cls]) => (
             <Shot key={alt} reveal={false} shot={{ image: img, alt }} sizes="(min-width:900px) 70vh, 84vw" className={`shrink-0 max-md:!h-[min(62svh,118vw)] max-md:!self-center ${cls}`} />
@@ -138,31 +144,31 @@ export default function Home() {
 
       {site?.type === "compare" && (
         <section className="wrap mt-[var(--space)]" aria-labelledby="site">
-          <SectionHead n="02" en="On site" sq="Në kantier"><span className="num text-mute">{h06.name}, {h06.place}</span></SectionHead>
+          <SectionHead n="02" en="On site" sq="Në kantier"><span className="num text-mute"><L>{h06.name}</L>, {h06.place}</span></SectionHead>
           <div className="grid12 mt-[clamp(28px,3.4vw,56px)] mb-[clamp(24px,2.6vw,40px)] items-end gap-y-5">
-            <h2 id="site" className="t1 col-span-12 md:col-span-7">Taking shape</h2>
+            <h2 id="site" className="t1 col-span-12 md:col-span-7"><T en="Taking shape" sq="Duke marrë formë" /></h2>
             <div className="col-span-12 md:col-span-4 md:col-start-9">
-              <p className="max-w-[44ch]">House 06 in Prizren, 750 m² on a hillside. Drag to move between the concrete frame on site and the design.</p>
-              <p className="mt-4"><Go href="/projects/house-06" className="inline-flex items-center gap-2"><span className="link">See House 06</span><span className="arrow" aria-hidden>→</span></Go></p>
+              <p className="max-w-[44ch]"><T en="House 06 in Prizren, 750 m² on a hillside. Drag to move between the concrete frame on site and the design." sq="Shtëpia 06 në Prizren, 750 m² në një shpat kodre. Tërhiqni për të kaluar nga skeleti i betonit në kantier te projekti." /></p>
+              <p className="mt-4"><Go href="/projects/house-06" className="inline-flex items-center gap-2"><span className="link"><T en="See House 06" sq="Shikoni Shtëpinë 06" /></span><span className="arrow" aria-hidden>→</span></Go></p>
             </div>
           </div>
-          <Compare before={site.before} after={site.after} beforeLabel={site.beforeLabel} afterLabel={site.afterLabel} alt="House 06" sizes="96vw" />
+          <Compare before={site.before} after={site.after} beforeLabel={site.beforeLabel} afterLabel={site.afterLabel} labelsSq={[tr(site.beforeLabel), tr(site.afterLabel)]} alt="House 06" altSq={tr("House 06")} sizes="96vw" />
         </section>
       )}
 
       <section className="wrap mt-[var(--space)]" aria-labelledby="more">
         <SectionHead n="03" en="More projects" sq="Më shumë projekte" id="more" heading className="mb-[clamp(20px,2.4vw,36px)]">{all}</SectionHead>
-        <IndexList rows={projects.filter((p) => !featured.includes(p)).map((p) => ({ slug: p.slug, name: p.name, type: p.type, place: p.place, year: p.year, area: p.area, image: coverImage(p.cover) }))} />
+        <IndexList rows={projects.filter((p) => !featured.includes(p)).map((p) => ({ slug: p.slug, name: p.name, type: p.type, place: p.place, year: p.year, area: p.area, image: coverImage(p.cover), sq: { name: tr(p.name), type: tr(p.type), place: tr(p.place) } }))} />
       </section>
 
       <section className="wrap mt-[var(--space)]" aria-labelledby="services">
         <SectionHead n="04" en="Services" sq="Shërbimet">
           <Go href="/services" className="inline-flex items-center gap-2"><span className="link quiet"><T en="All services" sq="Të gjitha shërbimet" /></span><span className="arrow" aria-hidden>→</span></Go>
         </SectionHead>
-        <h2 id="services" className="t1 step mt-[clamp(28px,3.4vw,56px)] mb-[var(--space-s)]"><span>What you can</span><span>hire us for</span></h2>
+        <h2 id="services" className="t1 step mt-[clamp(28px,3.4vw,56px)] mb-[var(--space-s)]"><span><T en="What you can" sq="Për çfarë mund" /></span><span><T en="hire us for" sq="të na angazhoni" /></span></h2>
         <ServiceMorph
           items={services.map((s, i) => ({
-            slug: s.slug, name: s.name, line: s.line,
+            slug: s.slug, name: s.name, line: s.line, sq: { name: serviceSq[s.slug] ?? s.name, line: tr(s.line), alt: tr(["Entrance canopy of House 11", "Entrance hall of BA House", "House 07 at dusk, rendered by the studio", "Concrete frame of House 06 on site"][i]) },
             shape: silhouette((["H", "S", "D", "E"] as const)[i]),
             ...[
               { image: I["house-11"].canopy, alt: "Entrance canopy of House 11" },
@@ -176,11 +182,11 @@ export default function Home() {
 
       <section className="mt-[var(--space)]" aria-labelledby="light">
         <div className="wrap">
-          <SectionHead n="05" en="Light study" sq="Studim drite"><span className="num text-mute">42.66° N, 21.17° E</span></SectionHead>
+          <SectionHead n="05" en="Light study" sq="Studimi i dritës"><span className="num text-mute">42.66° N, 21.17° E</span></SectionHead>
           <div className="grid12 mt-[clamp(28px,3.4vw,56px)] items-end gap-y-6">
-            <h2 id="light" className="t1 step col-span-12"><span>The building stays.</span><span>The shade moves.</span></h2>
+            <h2 id="light" className="t1 step col-span-12"><span><T en="The building stays." sq="Ndërtesa mbetet." /></span><span><T en="The shade moves." sq="Hija lëviz." /></span></h2>
             <p className="col-span-12 max-w-[44ch] sm:col-span-8 lg:col-span-4 lg:col-start-9">
-              Our name, built as five small houses under today&rsquo;s real sun over Prishtinë. Drag through the hours and watch every edge draw a different line.
+              <T en="Our name, built as five small houses under today’s real sun over Prishtinë. Drag through the hours and watch every edge draw a different line." sq="Emri ynë, i ndërtuar si pesë shtëpi të vogla nën diellin e vërtetë të sotëm mbi Prishtinë. Tërhiqni nëpër orët e ditës dhe shihni si çdo skaj vizaton një vijë tjetër." />
             </p>
           </div>
         </div>
@@ -188,13 +194,13 @@ export default function Home() {
       </section>
 
       <section className="wrap mt-[var(--space)]" aria-labelledby="matter">
-        <SectionHead n="06" en="Material" sq="Materiali"><span className="num text-mute">{villa.name}, {villa.year}</span></SectionHead>
+        <SectionHead n="06" en="Material" sq="Materiali"><span className="num text-mute"><L>{villa.name}</L>, {villa.year}</span></SectionHead>
         <div className="grid12 mt-[clamp(28px,3.4vw,56px)] items-end gap-y-10">
           <div className="col-span-12 md:col-span-6"><Shot shot={{ image: M.terrace, alt: "Mountain Villa on its stone base among tall pines" }} sizes="(min-width:768px) 48vw, 100vw" /></div>
           <div className="col-span-12 md:col-span-5 md:col-start-8">
-            <h2 id="matter" className="t2">Wood for warmth. Stone for foundation. Metal for shelter. Glass for the view.</h2>
-            <p className="mt-6 max-w-[44ch]">The first villa in the archive stands above the village of Delloc. Its materials come from the landscape around it, and each one says what its part of the house is for.</p>
-            <p className="mt-6"><Go href="/projects/mountain-villa" className="inline-flex items-center gap-2"><span className="link">See the Mountain Villa</span><span className="arrow" aria-hidden>→</span></Go></p>
+            <h2 id="matter" className="t2"><T en="Wood for warmth. Stone for foundation. Metal for shelter. Glass for the view." sq="Druri për ngrohtësi. Guri për themel. Metali për mbrojtje. Xhami për pamjen." /></h2>
+            <p className="mt-6 max-w-[44ch]"><T en="The first villa in the archive stands above the village of Delloc. Its materials come from the landscape around it, and each one says what its part of the house is for." sq="Vila e parë në arkiv ngrihet mbi fshatin Delloc. Materialet e saj vijnë nga peizazhi përreth, dhe secili tregon se për çfarë shërben pjesa e vet e shtëpisë." /></p>
+            <p className="mt-6"><Go href="/projects/mountain-villa" className="inline-flex items-center gap-2"><span className="link"><T en="See the Mountain Villa" sq="Shikoni Vilën malore" /></span><span className="arrow" aria-hidden>→</span></Go></p>
           </div>
         </div>
       </section>
@@ -202,9 +208,12 @@ export default function Home() {
       <section className="wrap mt-[var(--space)]" aria-labelledby="studio">
         <SectionHead n="07" en="Founder" sq="Themeluesi" />
         <div className="grid12 mt-[clamp(28px,3.4vw,56px)] items-end gap-y-10">
-          <h2 id="studio" className="t1 step col-span-12"><span>Led by</span><span>{studio.founder}</span></h2>
+          <h2 id="studio" className="t1 step col-span-12"><span><T en="Led by" sq="E udhëhequr nga" /></span><span>{studio.founder}</span></h2>
           <p className="t3 col-span-12 md:col-span-7 lg:col-span-6">
-            An architect trained at the University of Prishtina and in practice since 2020, he founded SHADE in {studio.founded}. The archive on this site runs from a mountain villa in 2021 to four houses dated 2026.
+            <T
+              en={`An architect trained at the University of Prishtina and in practice since 2020, he founded SHADE in ${studio.founded}. The archive on this site runs from a mountain villa in 2021 to four houses dated 2026.`}
+              sq={`Arkitekt i formuar në Universitetin e Prishtinës dhe në praktikë që nga viti 2020, ai themeloi SHADE në vitin ${studio.founded}. Arkivi në këtë faqe shtrihet nga një vilë malore e vitit 2021 deri te katër shtëpi të vitit 2026.`}
+            />
           </p>
           <div className="col-span-12 sm:col-span-6 md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10"><Go href="/studio" className="btn ghost w-full"><T en="Meet the studio" sq="Njihuni me studion" /><span className="arrow" aria-hidden>→</span></Go></div>
         </div>

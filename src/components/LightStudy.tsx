@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/lib/lang";
 import { useLight } from "@/lib/light";
 import type { LightModel } from "@/lib/lightModel";
-import { calendar, clock, compass, daylight, sunAt } from "@/lib/sun";
+import { calendar, clock, compass, compassSq, daylight, sunAt } from "@/lib/sun";
 import { Wordmark } from "./Solids";
 
 /** The wordmark built as five small buildings, lit by today's real sun path over Prishtinë. */
@@ -10,6 +11,7 @@ export function LightStudy() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const model = useRef<LightModel | null>(null);
   const light = useLight();
+  const sq = useLang() === "sq";
   const [day, setDay] = useState<{ rise: number; set: number } | null>(null);
   const [time, setTime] = useState(0);
   const [state, setState] = useState<"wait" | "on" | "off">("wait");
@@ -62,19 +64,19 @@ export function LightStudy() {
         <div className="col-span-12 lg:col-span-7">
           <input
             type="range" className="range"
-            aria-label="Time of day"
-            aria-valuetext={day ? `${clock(new Date(time))}, sun ${deg} degrees high` : undefined}
+            aria-label={sq ? "Ora e ditës" : "Time of day"}
+            aria-valuetext={day ? (sq ? `${clock(new Date(time))}, dielli ${deg} gradë lart` : `${clock(new Date(time))}, sun ${deg} degrees high`) : undefined}
             min={day?.rise ?? 0} max={day?.set ?? 1} step={60000} value={time}
             disabled={!day}
             onChange={(e) => setTime(Number(e.target.value))}
           />
           <div className="small flex justify-between text-mute">
-            <span>{day ? `Sunrise ${clock(new Date(day.rise))}` : "\u00a0"}</span>
-            <span>{day ? `Sunset ${clock(new Date(day.set))}` : ""}</span>
+            <span>{day ? `${sq ? "Lindja e diellit" : "Sunrise"} ${clock(new Date(day.rise))}` : "\u00a0"}</span>
+            <span>{day ? `${sq ? "Perëndimi i diellit" : "Sunset"} ${clock(new Date(day.set))}` : ""}</span>
           </div>
         </div>
         <p className="small col-span-12 min-h-[3em] tabular-nums lg:col-span-4 lg:col-start-9">
-          {s && <>Prishtinë, {calendar(new Date(time))}, {clock(new Date(time))}<br /><span className="text-mute">Sun {deg}° high, from the {compass(s.azimuth)}</span></>}
+          {s && <>Prishtinë, {calendar(new Date(time), sq ? "sq" : "en")}, {clock(new Date(time))}<br /><span className="text-mute">{sq ? `Dielli ${deg}° lart, nga ${compassSq(s.azimuth)}` : `Sun ${deg}° high, from the ${compass(s.azimuth)}`}</span></>}
         </p>
       </div>
     </div>

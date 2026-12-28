@@ -8,8 +8,8 @@ const pages = [
   { href: "/", en: "Home", sq: "Ballina" },
   { href: "/projects", en: "Projects", sq: "Projektet" },
   { href: "/services", en: "Services", sq: "Shërbimet" },
-  { href: "/studio", en: "Studio", sq: "Studio" },
-  { href: "/contact", en: "Contact", sq: "Kontakt" },
+  { href: "/studio", en: "Studio", sq: "Studioja" },
+  { href: "/contact", en: "Contact", sq: "Kontakti" },
 ];
 
 function Col({ en, sq, className = "", children }: { en: string; sq: string; className?: string; children: React.ReactNode }) {
@@ -34,8 +34,8 @@ export function Footer() {
             <T en={`Architecture studio in ${studio.city}, ${studio.country}, led by architect ${studio.founder}.`} sq={`Studio arkitekture në Prishtinë, Kosovë, e udhëhequr nga arkitekti ${studio.founder}.`} />
           </p>
           <address className="small mt-6 grid max-w-[340px] grid-cols-2 gap-x-[var(--gap)] border-t border-line pt-3.5 not-italic">
-            <span><span className="label block text-mute"><T en="Studio" sq="Studio" /></span><T en={`${studio.city}, ${studio.country}`} sq="Prishtinë, Kosovë" /></span>
-            <span><span className="label block text-mute"><T en="Hours" sq="Orari" /></span><span className="num"><T en={studio.hours} sq="09:00 deri 17:00" /></span></span>
+            <span><span className="label block text-mute"><T en="Studio" sq="Studioja" /></span><T en={`${studio.city}, ${studio.country}`} sq="Prishtinë, Kosovë" /></span>
+            <span><span className="label block text-mute"><T en="Hours" sq="Orari" /></span><span className="num"><T en={studio.hours} sq="09:00–17:00" /></span></span>
           </address>
         </div>
 
@@ -51,7 +51,7 @@ export function Footer() {
           </ul>
         </Col>
 
-        <Col en="Contact" sq="Kontakt" className="col-span-12 md:col-span-6 md:col-start-7 lg:col-span-3 lg:col-start-10">
+        <Col en="Contact" sq="Kontakti" className="col-span-12 md:col-span-6 md:col-start-7 lg:col-span-3 lg:col-start-10">
           <a className="t3 num link quiet" href={`tel:${studio.tel}`}>{studio.phone}</a>
           <ul className="small mt-3 flex flex-wrap gap-x-5">
             <li><a className={item} href={`https://wa.me/${studio.whatsapp}`}><span className="link quiet">WhatsApp</span></a></li>
@@ -59,7 +59,7 @@ export function Footer() {
               <li key={s.name}><a className={item} href={s.href} rel="me noopener" target="_blank"><span className="link quiet">{s.name}</span></a></li>
             ))}
           </ul>
-          <Go href="/contact" className="btn ghost sm mt-6"><T en="Start a project brief" sq="Fillo një projekt" /><span className="arrow" aria-hidden>→</span></Go>
+          <Go href="/contact" className="btn ghost sm mt-6"><T en="Start a project brief" sq="Filloni një projekt" /><span className="arrow" aria-hidden>→</span></Go>
         </Col>
       </div>
 
