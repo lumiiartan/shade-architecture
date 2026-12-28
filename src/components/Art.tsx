@@ -1,0 +1,20 @@
+import { getImageProps, type StaticImageData } from "next/image";
+import type { CSSProperties } from "react";
+
+export const TALL = "(max-aspect-ratio: 4/5)";
+
+type Props = { wide: StaticImageData; tall?: StaticImageData; alt: string; wideSizes: string; tallSizes?: string; first?: boolean; className?: string; style?: CSSProperties };
+
+/** An opening image with a separate portrait version for upright screens. */
+export function Art({ wide, tall, alt, wideSizes, tallSizes, first, className, style }: Props) {
+  const common = { alt, quality: 80, loading: "eager" as const };
+  const { style: _w, ...w } = getImageProps({ ...common, src: wide, sizes: wideSizes }).props;
+  const t = tall && getImageProps({ ...common, src: tall, sizes: tallSizes }).props;
+  return (
+    <picture className={className} style={style}>
+      {t && <source media={TALL} srcSet={t.srcSet} sizes={t.sizes} />}
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+      <img {...w} fetchPriority={first ? "high" : "low"} />
+    </picture>
+  );
+}
