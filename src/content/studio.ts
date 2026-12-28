@@ -85,4 +85,12 @@ export const services: Service[] = [
   },
 ];
 
+/** Albanian names of the four services, for the language switch. */
+export const serviceSq: Record<string, string> = {
+  "architectural-design": "Projektim arkitektonik",
+  "interior-design": "Dizajn i enterierit",
+  visualization: "Vizualizim",
+  supervision: "Mbikëqyrje",
+};
+
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);

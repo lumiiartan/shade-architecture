@@ -84,7 +84,7 @@ export function LightHero({ wide, tall, alt, children }: { wide: Pair; tall?: Pa
             ref={range} type="range" min={0} max={1} step={0.002} defaultValue={0} aria-label={lang === "sq" ? "Kalo nga dita në muzg" : "Move from day to dusk"} className="range"
             onInput={(e) => { cancelAnimationFrame(raf.current); paint(Number(e.currentTarget.value)); }}
           />
-          <div className="small flex justify-between text-white/85" aria-hidden><span>{lang === "sq" ? "Ditë" : "Day"}</span><span>{lang === "sq" ? "Muzg" : "Dusk"}</span></div>
+          <div className="label flex justify-between text-white/80" aria-hidden><span>{lang === "sq" ? "Ditë" : "Day"}</span><span>{lang === "sq" ? "Muzg" : "Dusk"}</span></div>
         </div>
       </div>
     </div>

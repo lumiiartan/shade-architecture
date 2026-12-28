@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Art } from "@/components/Art";
 import { Blocks } from "@/components/Blocks";
 import { Go } from "@/components/Go";
+import { SectionHead } from "@/components/SectionHead";
 import { LightHero } from "@/components/LightHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Shot } from "@/components/Shot";
@@ -42,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
   const title = (
     <>
       <h1 className={p.small ? "t1 !text-[clamp(2.7rem,5vw,6rem)]" : "t1"}>{p.name}</h1>
-      <p className="mt-3">{p.official === p.name ? "" : `${p.official}, `}{p.place}</p>
+      <p className="label mt-4 opacity-85">{p.official === p.name ? "" : `${p.official} · `}{p.place} · <span className="num">{p.year}</span></p>
     </>
   );
   const jsonLd = {
@@ -62,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {p.small ? (
-        <header className="wrap grid12 items-end gap-y-8 pt-[clamp(120px,12vw,190px)]">
+        <header className="wrap grid12 items-end gap-y-8 pt-[var(--top)]">
           <div className="col-span-12 lg:col-span-4">{title}</div>
           <div className="col-span-12 lg:col-span-8" data-vt style={{ viewTransitionName: "project" }}>
             <Shot shot={p.cover} reveal={false} priority sizes="(min-width:1024px) 66vw, 100vw" />
@@ -80,15 +81,18 @@ export default async function ProjectPage({ params }: Props) {
         </header>
       )}
 
-      <section className="wrap grid12 gap-y-12 py-[clamp(72px,10vw,170px)]" aria-label="About this project">
-        <p className="t2 col-span-12 lg:col-span-9">{p.text.lead}</p>
-        <dl className="small col-span-12 grid grid-cols-2 content-start gap-x-[var(--gap)] gap-y-5 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-2">
-          {facts.map(([k, v], i) => (
-            <div key={i}><dt className="text-mute">{k}</dt><dd>{v}</dd></div>
-          ))}
-        </dl>
-        <div className="col-span-12 space-y-5 md:col-span-9 lg:col-span-6 lg:col-start-7">
-          {p.text.body?.map((t, i) => <p key={i} className="max-w-[60ch]">{t}</p>)}
+      <section className="wrap pt-[var(--space-s)] pb-[var(--space)]" aria-label="About this project">
+        <SectionHead en="The project" sq="Projekti"><span className="num text-mute">{p.type}, {p.year}</span></SectionHead>
+        <div className="grid12 mt-[clamp(28px,3.4vw,56px)] gap-y-12">
+          <p className="t2 col-span-12 lg:col-span-9">{p.text.lead}</p>
+          <dl className="small col-span-12 grid grid-cols-2 content-start gap-x-[var(--gap)] gap-y-4 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-2">
+            {facts.map(([k, v], i) => (
+              <div key={i} className="border-t border-line pt-2.5"><dt className="label text-mute">{k}</dt><dd className="mt-0.5">{v}</dd></div>
+            ))}
+          </dl>
+          <div className="col-span-12 space-y-5 md:col-span-9 lg:col-span-6 lg:col-start-7">
+            {p.text.body?.map((t, i) => <p key={i} className="max-w-[60ch]">{t}</p>)}
+          </div>
         </div>
       </section>
 
@@ -96,29 +100,28 @@ export default async function ProjectPage({ params }: Props) {
 
       {p.materials && (
         <section className="wrap grid12 mt-[var(--space)] gap-y-5" aria-labelledby="materials">
-          <h2 id="materials" className="col-span-12 md:col-span-3">Materials</h2>
-          <ul className="t2 col-span-12 md:col-span-9">{p.materials.map((m) => <li key={m} className="border-t border-line py-3 last:border-b">{m}</li>)}</ul>
+          <h2 id="materials" className="label col-span-12 border-t border-line pt-3.5 font-normal md:col-span-3">Materials</h2>
+          <ul className="t2 col-span-12 md:col-span-9">{p.materials.map((m, i) => <li key={m} className="flex items-baseline gap-[clamp(16px,2.2vw,40px)] border-t border-line py-3 last:border-b"><span className="label num text-mute">{String(i + 1).padStart(2, "0")}</span>{m}</li>)}</ul>
         </section>
       )}
 
       <section className="wrap mt-[var(--space)]" aria-labelledby="related">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <h2 id="related" className="t2">Related projects</h2>
-          <p className="flex flex-wrap gap-x-6">
+        <SectionHead en="Related projects" sq="Projekte të ngjashme" id="related" heading className="mb-[clamp(24px,2.6vw,40px)]">
+          <p className="flex flex-wrap justify-end gap-x-5">
             {p.services.map((s) => <Go key={s} href={`/services/${s}`} className="link quiet">{serviceBySlug(s)?.name}</Go>)}
           </p>
-        </div>
+        </SectionHead>
         <div className="grid gap-x-[var(--gap)] gap-y-10 sm:grid-cols-3">
           {related(p).map((r) => <ProjectCard key={r.slug} p={r} ratio="4 / 5" sizes="(min-width:640px) 60vw, 100vw" />)}
         </div>
       </section>
 
-      <Go href={`/projects/${next.slug}`} carry className="relative mt-[var(--space)] block h-[78svh] overflow-hidden bg-[#0d1216] text-white">
+      <Go href={`/projects/${next.slug}`} carry className="relative mt-[var(--space)] block h-[max(64svh,440px)] overflow-hidden bg-[#0d1216] text-white">
         <Shot shot={next.cover} reveal={false} sizes="(max-aspect-ratio: 3/2) 120vh, 100vw" className="!absolute inset-0" ratio="auto" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(transparent_35%,rgb(6_10_14/0.8))]" />
         <span className="wrap absolute inset-x-0 bottom-0 block pb-[clamp(20px,2.6vw,40px)]">
-          <span className="block">Next project</span>
-          <span className="t1 block">{next.name}</span>
+          <span className="label flex items-center justify-between border-b border-white/30 pb-3"><span>Next project</span><span className="arrow text-base" aria-hidden>→</span></span>
+          <span className="t1 mt-4 block">{next.name}</span>
         </span>
       </Go>
     </article>

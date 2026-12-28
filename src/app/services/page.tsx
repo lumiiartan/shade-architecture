@@ -13,12 +13,14 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <>
-      <div className="wrap pt-[clamp(140px,17vw,260px)]">
-        <h1 className="t1 step"><span>Four ways to</span><span>work with SHADE</span></h1>
-        <p className="t3 mt-10 max-w-[40ch] md:ml-[50%]">Hire the studio for one of these, or for the whole path from an empty plot to a finished room.</p>
+      <div className="wrap grid12 gap-y-8 pt-[var(--top)]">
+        <h1 className="t1 step col-span-12"><span>Four ways to</span><span>work with SHADE</span></h1>
+        <p className="t3 col-span-12 max-w-[40ch] md:col-span-6 md:col-start-7">Hire the studio for one of these, or for the whole path from an empty plot to a finished room.</p>
       </div>
       {services.map((s, i) => (
-        <section key={s.slug} className="wrap grid12 mt-[clamp(80px,11vw,180px)] items-center gap-y-8" aria-labelledby={s.slug}>
+        <section key={s.slug} className="wrap mt-[var(--space)]" aria-labelledby={s.slug}>
+          <p className="label num mb-[clamp(28px,3.4vw,56px)] border-t border-line pt-3.5" aria-hidden>{String(i + 1).padStart(2, "0")} <span className="text-mute">/ {String(services.length).padStart(2, "0")}</span></p>
+          <div className="grid12 items-center gap-y-8">
           <Go href={`/services/${s.slug}`} tabIndex={-1} aria-hidden className={`col-span-10 md:col-span-5 ${i % 2 ? "col-start-3 md:col-start-8" : ""}`}>
             <ServiceImage slug={s.slug} sizes="(min-width:768px) 40vw, 80vw" />
           </Go>
@@ -26,7 +28,8 @@ export default function Services() {
             <h2 id={s.slug} className="t1 !text-[clamp(2.4rem,5.6vw,6.4rem)]"><Go href={`/services/${s.slug}`}>{s.name}</Go></h2>
             <p className="t3 mt-5 max-w-[30ch]">{s.line}</p>
             <ul className="mt-7">{s.hire.map((h) => <li key={h} className="border-t border-line py-2.5 last:border-b">{h}</li>)}</ul>
-            <p className="mt-7"><Go href={`/services/${s.slug}`} className="link">More about {s.name.toLowerCase()}</Go></p>
+            <p className="mt-7"><Go href={`/services/${s.slug}`} className="inline-flex items-center gap-2"><span className="link">More about {s.name.toLowerCase()}</span><span className="arrow" aria-hidden>→</span></Go></p>
+          </div>
           </div>
         </section>
       ))}

@@ -11,7 +11,7 @@ const width = (s: ShotType) => ("pair" in s ? s.pair.day.width : s.image.width);
 
 export function Blocks({ blocks, small }: { blocks: Block[]; small?: boolean }) {
   return (
-    <div className="flex flex-col gap-[clamp(56px,9vw,150px)]">
+    <div className="flex flex-col gap-[clamp(40px,6vw,104px)]">
       {blocks.map((b, i) => {
         switch (b.type) {
           case "full":
@@ -22,13 +22,13 @@ export function Blocks({ blocks, small }: { blocks: Block[]; small?: boolean }) 
               <div key={i} className="wrap grid12 items-start gap-y-[var(--gap)]">
                 {b.flip ? (
                   <>
-                    <S shot={big} sizes="(min-width:768px) 40vw, 70vw" className="col-span-8 max-md:order-2 md:col-span-4 md:mt-[9vw]" />
+                    <S shot={big} sizes="(min-width:768px) 40vw, 70vw" className="col-span-8 max-md:order-2 md:col-span-4 md:mt-[6vw]" />
                     <S shot={sm} sizes="(min-width:768px) 58vw, 100vw" className="col-span-12 md:col-span-7 md:col-start-6" />
                   </>
                 ) : (
                   <>
                     <S shot={big} sizes="(min-width:768px) 58vw, 100vw" className="col-span-12 md:col-span-7" />
-                    <S shot={sm} sizes="(min-width:768px) 40vw, 70vw" className="col-span-8 col-start-5 md:col-span-4 md:col-start-9 md:mt-[9vw]" />
+                    <S shot={sm} sizes="(min-width:768px) 40vw, 70vw" className="col-span-8 col-start-5 md:col-span-4 md:col-start-9 md:mt-[6vw]" />
                   </>
                 )}
               </div>
@@ -38,7 +38,7 @@ export function Blocks({ blocks, small }: { blocks: Block[]; small?: boolean }) 
             return (
               <div key={i} className="wrap grid grid-cols-2 items-start gap-[var(--gap)] md:grid-cols-3">
                 {b.shots.map((s, k) => (
-                  <S key={k} shot={s} sizes="(min-width:768px) 32vw, 48vw" className={small ? "max-md:first:col-span-2" : k === 1 ? "mt-[12vw] md:mt-[6vw]" : k === 2 ? "max-md:col-span-2 md:mt-[12vw]" : ""} />
+                  <S key={k} shot={s} sizes="(min-width:768px) 32vw, 48vw" className={small ? "max-md:first:col-span-2" : k === 1 ? "mt-[10vw] md:mt-[4vw]" : k === 2 ? "max-md:col-span-2 md:mt-[8vw]" : ""} />
                 ))}
               </div>
             );
@@ -58,7 +58,7 @@ export function Blocks({ blocks, small }: { blocks: Block[]; small?: boolean }) 
           case "compare":
             return (
               <div key={i} className="wrap">
-                <div className="grid12 mb-8 items-end gap-y-4">
+                <div className="grid12 mb-[clamp(24px,2.6vw,40px)] items-end gap-y-4">
                   <h2 className="t1 col-span-12 md:col-span-7">{b.title}</h2>
                   <p className="col-span-12 md:col-span-4 md:col-start-9">{b.body}</p>
                 </div>

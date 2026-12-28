@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { services, studio } from "@/content/studio";
+import { serviceSq, services, studio } from "@/content/studio";
 import { useLang } from "@/lib/lang";
 
 const kinds = [
@@ -38,12 +38,6 @@ const material = [
   { en: "Reference images", sq: "Imazhe reference" },
   { en: "A 3D model", sq: "Një model 3D" },
 ];
-const serviceSq: Record<string, string> = {
-  "architectural-design": "Projektim arkitektonik",
-  "interior-design": "Dizajn i enterierit",
-  visualization: "Vizualizim",
-  supervision: "Mbikëqyrje",
-};
 
 /** A project brief written as one sentence. It is composed in the browser and sent by the visitor on WhatsApp. */
 export function Brief() {

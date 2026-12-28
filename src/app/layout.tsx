@@ -5,6 +5,7 @@ import { RouteSettler } from "@/components/Go";
 import { Nav } from "@/components/Nav";
 import { Reveals } from "@/components/Reveals";
 import og from "@/assets/projects/house-06/hill-dusk.jpg";
+import { projects } from "@/content/projects";
 import { studio } from "@/content/studio";
 import "./globals.css";
 
@@ -52,8 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
-        <a href="#main" className="fixed top-2 left-2 z-50 -translate-y-20 bg-ink px-4 py-3 text-paper focus:translate-y-0">Skip to content</a>
-        <Nav />
+        <a href="#main" className="label fixed top-3 left-3 z-50 -translate-y-24 bg-ink px-4 py-3 text-paper transition-transform focus:translate-y-0">Skip to content</a>
+        <Nav count={projects.length} />
         <main id="main">{children}</main>
         <Footer />
         <RouteSettler />
