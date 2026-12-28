@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { useLang } from "@/lib/lang";
 import { clock, sunAt } from "@/lib/sun";
 
-/** The time and height of the sun in Prishtinë at this moment. */
+/** The time and height of the sun in Prishtinë at this moment, as one compact line. */
 export function SunNow() {
   const lang = useLang();
+  const sq = lang === "sq";
   const [info, setInfo] = useState<{ time: string; alt: number } | null>(null);
   useEffect(() => {
     const read = () => {
@@ -16,13 +17,19 @@ export function SunNow() {
     const id = setInterval(read, 60000);
     return () => clearInterval(id);
   }, []);
-  if (!info) return <span>{lang === "sq" ? "Prishtinë, Kosovë" : "Prishtinë, Kosovo"}</span>;
-  const a = info.alt;
+  const a = info?.alt ?? 0;
+  const up = a >= 0;
   return (
-    <span>
-      {lang === "sq"
-        ? `${info.time} në Prishtinë. Dielli është ${a >= 0 ? `${a}° mbi` : `${-a}° nën`} horizont.`
-        : `${info.time} in Prishtinë. The sun is ${a >= 0 ? `${a}° above` : `${-a}° below`} the horizon.`}
+    <span className="num inline-flex flex-wrap items-center gap-x-3 gap-y-1 [&>span]:whitespace-nowrap">
+      {/* A small disc: filled while the sun is up, an outline once it has set. */}
+      <span aria-hidden className={`block size-2 rounded-full border border-current transition-colors ${info && up ? "bg-current" : ""}`} />
+      <span>{info ? info.time : "--:--"}</span>
+      <span aria-hidden className="opacity-50">/</span>
+      <span>Prishtinë</span>
+      <span aria-hidden className="opacity-50">/</span>
+      <span>
+        {!info ? (sq ? "Dielli" : "Sun") : sq ? `Dielli ${Math.abs(a)}° ${up ? "mbi" : "nën"} horizont` : `Sun ${Math.abs(a)}° ${up ? "above" : "below"} horizon`}
+      </span>
     </span>
   );
 }

@@ -18,11 +18,11 @@ export function LightSwitch({ className = "" }: { className?: string }) {
         const r = e.currentTarget.getBoundingClientRect();
         turnLight({ x: r.left + 12, y: r.top + r.height / 2 });
       }}
-      className={`group inline-flex min-h-11 cursor-pointer items-center gap-2.5 ${className}`}
+      className={`group inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2.5 ${className}`}
     >
       <span
         aria-hidden
-        className="block size-[22px] rounded-full transition-transform duration-1000 group-hover:rotate-45"
+        className="block size-[20px] shrink-0 rounded-full transition-transform duration-1000 group-hover:rotate-45"
         style={{
           background: "conic-gradient(from 90deg, #fff, #9a9a9a 150deg, #3a3a3a 330deg, #1d1d1d)",
           boxShadow: "0 0 0 1px color-mix(in srgb, currentColor 45%, transparent)",
@@ -30,7 +30,7 @@ export function LightSwitch({ className = "" }: { className?: string }) {
           transitionProperty: "transform, rotate",
         }}
       />
-      <span className="grid text-left">
+      <span className="label grid text-left max-sm:hidden">
         <span className="invisible col-start-1 row-start-1" aria-hidden>{duskLabel}</span>
         <span className="col-start-1 row-start-1" suppressHydrationWarning>{light === "dusk" ? duskLabel : dayLabel}</span>
       </span>

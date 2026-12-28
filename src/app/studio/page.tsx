@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Closing } from "@/components/Closing";
 import { Go } from "@/components/Go";
+import { SectionHead } from "@/components/SectionHead";
 import { Shot } from "@/components/Shot";
 import { Statement } from "@/components/Statement";
 import { images as I } from "@/content/images";
@@ -25,13 +26,13 @@ export default function Studio() {
   const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);
   return (
     <>
-      <header className="wrap grid12 gap-y-10 pt-[clamp(140px,17vw,260px)]">
+      <header className="wrap grid12 gap-y-8 pt-[var(--top)]">
         <h1 className="t1 step col-span-12"><span>Light, shadow</span><span>and space</span></h1>
         <p className="t3 col-span-12 md:col-span-6 md:col-start-7">
           SHADE takes its name from the thing every building makes, whether it was planned or not. The studio plans it.
         </p>
       </header>
-      <div className="mt-[clamp(48px,7vw,120px)]"><Shot shot={{ image: I["house-06"].court, alt: "Entrance court of House 06, with light falling through dark louvres" }} sizes="100vw" /></div>
+      <div className="mt-[var(--space-s)]"><Shot shot={{ image: I["house-06"].court, alt: "Entrance court of House 06, with light falling through dark louvres" }} sizes="100vw" /></div>
 
       <section className="wrap grid12 mt-[var(--space)] gap-y-12" aria-label="Philosophy">
         <Statement className="t1 !leading-[1.02] col-span-12" text="From private homes to public buildings, every project is a dialogue between form and function, and a collaboration that starts with what the client sees." />
@@ -47,24 +48,26 @@ export default function Studio() {
       </section>
 
       <section className="wrap mt-[var(--space)]" aria-labelledby="approach">
-        <h2 id="approach" className="t1 mb-[clamp(36px,5vw,80px)]">How we work</h2>
+        <SectionHead en="Approach" sq="Qasja" />
+        <h2 id="approach" className="t1 mt-[clamp(28px,3.4vw,56px)] mb-[var(--space-s)]">How we work</h2>
         <div className="grid gap-x-[var(--gap)] gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {approach.map((a, i) => (
-            <div key={a.title} data-rise className={["", "lg:mt-[5vw]", "lg:mt-[10vw]", "lg:mt-[15vw]"][i]}>
-              <h3 className="t3">{a.title}</h3>
+            <div key={a.title} data-rise className={`border-t border-line pt-4 ${["", "lg:mt-[3vw]", "lg:mt-[6vw]", "lg:mt-[9vw]"][i]}`}>
+              <p className="label num text-mute">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="t3 mt-6">{a.title}</h3>
               <p className="mt-3 max-w-[36ch]">{a.body}</p>
-              <p className="mt-4"><Go href={a.href} className="link">{a.link}</Go></p>
+              <p className="mt-4"><Go href={a.href} className="inline-flex items-center gap-2"><span className="link">{a.link}</span><span className="arrow" aria-hidden>→</span></Go></p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="wrap mt-[var(--space)]" aria-labelledby="years">
-        <h2 id="years" className="t2 mb-8">Year by year</h2>
+        <SectionHead en="Year by year" sq="Vit pas viti" id="years" heading className="mb-[clamp(24px,2.6vw,40px)]"><span className="num text-mute">{years[years.length - 1]} to {years[0]}</span></SectionHead>
         <ol>
           {years.map((y) => (
-            <li key={y} className="grid12 gap-y-4 border-t border-line py-6 last:border-b">
-              <span className="t2 col-span-12 md:col-span-3">{y}</span>
+            <li key={y} className="grid12 gap-y-4 border-t border-line py-[clamp(16px,1.8vw,28px)] first:border-t-0 last:border-b">
+              <span className="t2 num col-span-12 md:col-span-3">{y}</span>
               <ul className="col-span-12 flex flex-wrap gap-[var(--gap)] md:col-span-9">
                 {projects.filter((p) => p.year === y).map((p) => (
                   <li key={p.slug} className="w-[calc(50%-var(--gap)/2)] sm:w-[calc(33.33%-var(--gap)*2/3)] lg:w-[calc(20%-var(--gap)*4/5)]">
@@ -81,10 +84,10 @@ export default function Studio() {
       </section>
 
       <section className="wrap grid12 mt-[var(--space)] gap-y-4" aria-labelledby="offer">
-        <h2 id="offer" className="col-span-12 md:col-span-3">Services</h2>
+        <h2 id="offer" className="label col-span-12 border-t border-line pt-3.5 font-normal md:col-span-3">Services</h2>
         <ul className="col-span-12 md:col-span-9">
           {services.map((s) => (
-            <li key={s.slug} className="border-t border-line last:border-b"><Go href={`/services/${s.slug}`} className="t2 block py-4"><span className="link quiet">{s.name}</span></Go></li>
+            <li key={s.slug} className="border-t border-line last:border-b"><Go href={`/services/${s.slug}`} className="t2 flex items-baseline justify-between py-4"><span className="link quiet">{s.name}</span><span className="arrow text-[0.5em]" aria-hidden>→</span></Go></li>
           ))}
         </ul>
       </section>

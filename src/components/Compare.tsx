@@ -17,7 +17,7 @@ export function Compare({ before, after, beforeLabel, afterLabel, alt, sizes = "
           className="range absolute inset-x-0 bottom-[6%] px-[var(--gut)] text-white"
         />
       </div>
-      <div className="small mt-3 flex justify-between text-mute"><span>{beforeLabel}</span><span>{afterLabel}</span></div>
+      <div className="label mt-3 flex justify-between text-mute"><span>{beforeLabel}</span><span>{afterLabel}</span></div>
     </div>
   );
 }

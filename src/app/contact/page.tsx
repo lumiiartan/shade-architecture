@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="wrap pt-[clamp(120px,12vw,190px)]">
-      <div className="grid12 mb-[clamp(48px,6vw,100px)] items-end gap-y-6">
-        <h1 className="col-span-12 md:col-span-6"><T en="Start a project. Fill in the sentence, or call and say it out loud." sq="Filloni një projekt. Plotësoni fjalinë, ose telefononi dhe na tregoni drejtpërdrejt." /></h1>
-        <address className="col-span-12 flex flex-wrap gap-x-8 gap-y-1 not-italic md:col-span-6 md:justify-end">
-          <a href={`tel:${studio.tel}`} className="link">{studio.phone}</a>
-          <span className="text-mute"><T en={`${studio.city}, ${studio.country}`} sq="Prishtinë, Kosovë" /></span>
-          <span className="text-mute"><T en={studio.hours} sq="09:00 deri 17:00" /></span>
+    <div className="wrap pt-[var(--top)]">
+      <div className="grid12 mb-[var(--space-s)] items-start gap-y-6 border-t border-line pt-4">
+        <h1 className="t3 col-span-12 max-w-[30ch] md:col-span-6"><T en="Start a project. Fill in the sentence, or call and say it out loud." sq="Filloni një projekt. Plotësoni fjalinë, ose telefononi dhe na tregoni drejtpërdrejt." /></h1>
+        <address className="small col-span-12 grid grid-cols-3 gap-x-[var(--gap)] not-italic md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
+          <span><span className="label block text-mute"><T en="Phone" sq="Telefoni" /></span><a href={`tel:${studio.tel}`} className="link num">{studio.phone}</a></span>
+          <span><span className="label block text-mute"><T en="Studio" sq="Studio" /></span><T en={`${studio.city}, ${studio.country}`} sq="Prishtinë, Kosovë" /></span>
+          <span><span className="label block text-mute"><T en="Hours" sq="Orari" /></span><span className="num"><T en={studio.hours} sq="09:00 deri 17:00" /></span></span>
         </address>
       </div>
       <Brief />
