@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { coverImage, projects } from "@/content/projects";
 import { services, studio } from "@/content/studio";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${studio.url}${p}`;
   return [
